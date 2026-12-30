@@ -1,10 +1,12 @@
 [build]
-command = "pnpm install && pnpm build"
+# Netlify installs dependencies with npm (package-lock.json) before this runs.
+# Don't add a pnpm install here: mixing the two breaks the Firebase packages.
+command = "npm run build"
 publish = ".next"
 
 [build.environment]
-NPM_FLAGS = "--public-hoist-pattern=*"
-NODE_VERSION = "18"
+# Firebase 12 requires Node 20 or newer.
+NODE_VERSION = "22"
 
 [[plugins]]
 package = "@netlify/plugin-nextjs"
